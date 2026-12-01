@@ -51,6 +51,9 @@ export class IdosoView {
     idosos.forEach(idoso => {
       const idade = this.calcularIdade(idoso.data_nascimento);
       const dataFormatada = new Date(idoso.data_nascimento).toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+      const admissaoFormatada = idoso.data_admissao
+        ? new Date(idoso.data_admissao).toLocaleDateString('pt-BR', { timeZone: 'UTC' })
+        : null;
       
       const resumo = mediasPorIdoso[idoso.id];
 
@@ -75,6 +78,7 @@ export class IdosoView {
         <td class="fw-medium">
           ${idoso.nome}
           <div class="small text-muted">${idade} anos (${dataFormatada})</div>
+          ${admissaoFormatada ? `<div class="small text-muted">Admissão: ${admissaoFormatada}</div>` : ''}
         </td>
         <td class="small">${textoMediaPA}</td>
         <td class="small">${textoMediaFC}</td>
@@ -98,7 +102,8 @@ export class IdosoView {
   obterDadosFormulario() {
     return {
       nome: document.getElementById('nome').value.trim(),
-      dataNascimento: document.getElementById('dataNascimento').value
+      dataNascimento: document.getElementById('dataNascimento').value,
+      dataAdmissao: document.getElementById('dataAdmissao').value
     };
   }
 
@@ -107,6 +112,7 @@ export class IdosoView {
     this.inputId.value = idoso.id;
     document.getElementById('nome').value = idoso.nome;
     document.getElementById('dataNascimento').value = idoso.data_nascimento;
+    document.getElementById('dataAdmissao').value = idoso.data_admissao || '';
     this.tituloForm.textContent = 'Editar Idoso';
     this.btnSalvar.textContent = 'Salvar Alterações';
     this.btnCancelar.classList.remove('d-none');

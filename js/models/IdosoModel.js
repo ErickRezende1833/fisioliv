@@ -15,7 +15,11 @@ export class IdosoModel {
     const { data, error } = await supabase
       .from('idosos')
       .insert([
-        { nome: idoso.nome, data_nascimento: idoso.dataNascimento }
+        {
+          nome: idoso.nome,
+          data_nascimento: idoso.dataNascimento,
+          data_admissao: idoso.dataAdmissao
+        }
       ])
       .select();
 
@@ -26,7 +30,11 @@ export class IdosoModel {
   static async atualizar(id, idoso) {
     const { data, error } = await supabase
       .from('idosos')
-      .update({ nome: idoso.nome, data_nascimento: idoso.dataNascimento })
+      .update({
+        nome: idoso.nome,
+        data_nascimento: idoso.dataNascimento,
+        data_admissao: idoso.dataAdmissao
+      })
       .eq('id', id)
       .select();
 
