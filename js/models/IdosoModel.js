@@ -46,13 +46,20 @@ export class IdosoModel {
   }
 
   static async remover(id) {
-    // Remove primeiro as sessões do idoso, para não violar a chave estrangeira
+    // Remove primeiro as sessões e relatórios do idoso, para não violar a chave estrangeira
     const { error: erroSessoes } = await supabase
       .from('sessoes_fisioterapia')
       .delete()
       .eq('idoso_id', id);
 
     if (erroSessoes) throw new Error(erroSessoes.message);
+
+    const { error: erroRelatorios } = await supabase
+      .from('relatorios')
+      .delete()
+      .eq('idoso_id', id);
+
+    if (erroRelatorios) throw new Error(erroRelatorios.message);
 
     const { data, error } = await supabase
       .from('idosos')

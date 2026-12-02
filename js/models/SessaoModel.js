@@ -12,6 +12,21 @@ export class SessaoModel {
     return data;
   }
 
+  static async buscarPorData(dataStr) {
+    const inicio = new Date(`${dataStr}T00:00:00`);
+    const fim = new Date(`${dataStr}T23:59:59.999`);
+
+    const { data, error } = await supabase
+      .from('sessoes_fisioterapia')
+      .select('id, data_sessao, idoso_id, idosos ( nome )')
+      .gte('data_sessao', inicio.toISOString())
+      .lte('data_sessao', fim.toISOString())
+      .order('data_sessao', { ascending: true });
+
+    if (error) throw new Error(error.message);
+    return data;
+  }
+
   static async criar(sessao) {
     const { data, error } = await supabase
       .from('sessoes_fisioterapia')
@@ -25,6 +40,21 @@ export class SessaoModel {
         }
       ])
       .select();
+
+    if (error) throw new Error(error.message);
+    return data;
+  }
+
+  static async buscarPorData(dataStr) {
+    const inicio = new Date(`${dataStr}T00:00:00`);
+    const fim = new Date(`${dataStr}T23:59:59.999`);
+
+    const { data, error } = await supabase
+      .from('sessoes_fisioterapia')
+      .select('id, data_sessao, idoso_id, idosos ( nome )')
+      .gte('data_sessao', inicio.toISOString())
+      .lte('data_sessao', fim.toISOString())
+      .order('data_sessao', { ascending: true });
 
     if (error) throw new Error(error.message);
     return data;

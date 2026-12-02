@@ -52,9 +52,12 @@
         <div class="card shadow-sm">
           <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
             <span class="fw-bold">Pacientes Cadastrados</span>
-            <!-- Campo de Pesquisa -->
-            <div style="max-width: 250px;" class="w-100">
-              <input type="text" id="input-pesquisa" class="form-control form-control-sm" placeholder="Buscar idoso">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <button type="button" class="btn btn-sm btn-outline-primary" id="btn-resumo-dia">Resumo do Dia</button>
+              <!-- Campo de Pesquisa -->
+              <div style="max-width: 250px;">
+                <input type="text" id="input-pesquisa" class="form-control form-control-sm" placeholder="Buscar idoso">
+              </div>
             </div>
           </div>
           <div class="card-body p-0">
@@ -135,6 +138,154 @@
     </div>
   </div>
 
+  <!-- Modal de Relatórios e Avaliações -->
+  <div class="modal fade" id="modalRelatorios" tabindex="-1" aria-labelledby="modalRelatoriosLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title" id="modalRelatoriosLabel">Avaliações e Relatórios - <span id="modal-relatorio-nome-idoso"></span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+
+          <ul class="nav nav-tabs mb-3" id="relatoriosTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="tab-avaliacao" data-bs-toggle="tab" data-bs-target="#painel-avaliacao" type="button" role="tab">Avaliação</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-relatorio" data-bs-toggle="tab" data-bs-target="#painel-relatorio" type="button" role="tab">Relatório</button>
+            </li>
+          </ul>
+
+          <div class="tab-content mb-4">
+            <!-- Formulário de Avaliação -->
+            <div class="tab-pane fade show active" id="painel-avaliacao" role="tabpanel">
+              <div class="card bg-light">
+                <div class="card-body">
+                  <h6 class="card-title fw-bold mb-3" id="titulo-form-avaliacao">Nova Avaliação</h6>
+                  <form id="form-avaliacao">
+                    <input type="hidden" id="avaliacao-id">
+
+                    <div class="mb-2">
+                      <label for="av-diagnostico" class="form-label small">Diagnóstico Clínico</label>
+                      <textarea id="av-diagnostico" class="form-control form-control-sm" rows="2" required></textarea>
+                    </div>
+                    <div class="mb-2">
+                      <label for="av-queixa" class="form-label small">Queixa Principal</label>
+                      <textarea id="av-queixa" class="form-control form-control-sm" rows="2" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                      <label for="av-condicao-motora" class="form-label small">Condição Motora</label>
+                      <textarea id="av-condicao-motora" class="form-control form-control-sm" rows="2"></textarea>
+                    </div>
+
+                    <h6 class="fw-bold small text-uppercase text-muted mb-2">Avaliação Funcional</h6>
+                    <div class="row g-2 mb-3">
+                      <div class="col-12 col-md-6">
+                        <label for="av-adm" class="form-label small">Amplitude de Movimento (ADM)</label>
+                        <textarea id="av-adm" class="form-control form-control-sm" rows="2"></textarea>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label for="av-forca-muscular" class="form-label small">Força Muscular (FM)</label>
+                        <textarea id="av-forca-muscular" class="form-control form-control-sm" rows="2"></textarea>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label for="av-transferencias" class="form-label small">Transferências Funcionais</label>
+                        <textarea id="av-transferencias" class="form-control form-control-sm" rows="2"></textarea>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label for="av-marcha" class="form-label small">Marcha</label>
+                        <textarea id="av-marcha" class="form-control form-control-sm" rows="2"></textarea>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label for="av-postura" class="form-label small">Postura</label>
+                        <textarea id="av-postura" class="form-control form-control-sm" rows="2"></textarea>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <label for="av-sensibilidade" class="form-label small">Sensibilidade</label>
+                        <textarea id="av-sensibilidade" class="form-control form-control-sm" rows="2"></textarea>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="av-objetivos" class="form-label small">Objetivos Fisioterapêuticos</label>
+                      <textarea id="av-objetivos" class="form-control form-control-sm" rows="2" required></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                      <button type="submit" class="btn btn-sm btn-success flex-grow-1" id="btn-salvar-avaliacao">Salvar Avaliação</button>
+                      <button type="button" class="btn btn-sm btn-outline-dark" id="btn-pdf-avaliacao">Gerar PDF</button>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary w-100 mt-2 d-none" id="btn-cancelar-avaliacao">Cancelar Edição</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulário de Relatório -->
+            <div class="tab-pane fade" id="painel-relatorio" role="tabpanel">
+              <div class="card bg-light">
+                <div class="card-body">
+                  <h6 class="card-title fw-bold mb-3" id="titulo-form-relatorio">Novo Relatório</h6>
+                  <form id="form-relatorio">
+                    <input type="hidden" id="relatorio-id">
+
+                    <div class="mb-2">
+                      <label for="rel-condutas" class="form-label small">Condutas</label>
+                      <textarea id="rel-condutas" class="form-control form-control-sm" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                      <label for="rel-evolucao" class="form-label small">Evolução</label>
+                      <textarea id="rel-evolucao" class="form-control form-control-sm" rows="3" required></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                      <button type="submit" class="btn btn-sm btn-success flex-grow-1" id="btn-salvar-relatorio">Salvar Relatório</button>
+                      <button type="button" class="btn btn-sm btn-outline-dark" id="btn-pdf-relatorio">Gerar PDF</button>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary w-100 mt-2 d-none" id="btn-cancelar-relatorio">Cancelar Edição</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Histórico de Avaliações e Relatórios -->
+          <h6 class="fw-bold mb-3">Histórico de Avaliações e Relatórios</h6>
+          <div id="historico-relatorios-container">
+            <!-- Renderizado dinamicamente via RelatorioView.js -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Resumo do Dia -->
+  <div class="modal fade" id="modalResumoDia" tabindex="-1" aria-labelledby="modalResumoDiaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="modalResumoDiaLabel">Resumo de Atendimentos do Dia</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="input-data-resumo" class="form-label small fw-bold">Selecione a data</label>
+            <input type="date" id="input-data-resumo" class="form-control form-control-sm">
+          </div>
+          <div class="alert alert-light border d-flex justify-content-between align-items-center py-2 mb-3">
+            <span class="small fw-medium">Quantidade de atendimentos:</span>
+            <span class="badge bg-primary fs-6" id="resumo-total-atendimentos">0</span>
+          </div>
+          <ul class="list-group" id="lista-resumo-dia">
+            <!-- Preenchido dinamicamente -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal de Confirmação (antes de remover) -->
   <div class="modal fade" id="modalConfirmacao" tabindex="-1" aria-labelledby="modalConfirmacaoLabel" aria-hidden="true">
     <div class="modal-dialog modal-sm modal-dialog-centered">
@@ -153,6 +304,8 @@
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- jsPDF para geração de PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <!-- SDK do Supabase JS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- Script Principal da Aplicação -->

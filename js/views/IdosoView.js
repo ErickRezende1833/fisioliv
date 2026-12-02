@@ -87,6 +87,9 @@ export class IdosoView {
           <button class="btn btn-sm btn-outline-primary btn-sessoes" data-id="${idoso.id}">
             Sessões
           </button>
+          <button class="btn btn-sm btn-outline-success btn-relatorios" data-id="${idoso.id}">
+            Relatórios
+          </button>
           <button class="btn btn-sm btn-outline-secondary btn-editar-idoso" data-id="${idoso.id}" title="Editar">
             Editar
           </button>
