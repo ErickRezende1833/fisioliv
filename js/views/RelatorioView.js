@@ -37,12 +37,14 @@ export class RelatorioView {
       diagnostico_clinico: document.getElementById('av-diagnostico').value.trim(),
       queixa_principal: document.getElementById('av-queixa').value.trim(),
       condicao_motora: document.getElementById('av-condicao-motora').value.trim(),
+      avaliacao_funcional: document.getElementById('av-avaliacao-funcional').value.trim(),
       adm: document.getElementById('av-adm').value.trim(),
       forca_muscular: document.getElementById('av-forca-muscular').value.trim(),
       transferencias_funcionais: document.getElementById('av-transferencias').value.trim(),
       marcha: document.getElementById('av-marcha').value.trim(),
       postura: document.getElementById('av-postura').value.trim(),
       sensibilidade: document.getElementById('av-sensibilidade').value.trim(),
+      avaliacao_musculoesqueletica: document.getElementById('av-avaliacao-musculoesqueletica').value.trim(),
       objetivos_fisioterapeuticos: document.getElementById('av-objetivos').value.trim()
     };
   }
@@ -52,12 +54,14 @@ export class RelatorioView {
     document.getElementById('av-diagnostico').value = reg.diagnostico_clinico || '';
     document.getElementById('av-queixa').value = reg.queixa_principal || '';
     document.getElementById('av-condicao-motora').value = reg.condicao_motora || '';
+    document.getElementById('av-avaliacao-funcional').value = reg.avaliacao_funcional || '';
     document.getElementById('av-adm').value = reg.adm || '';
     document.getElementById('av-forca-muscular').value = reg.forca_muscular || '';
     document.getElementById('av-transferencias').value = reg.transferencias_funcionais || '';
     document.getElementById('av-marcha').value = reg.marcha || '';
     document.getElementById('av-postura').value = reg.postura || '';
     document.getElementById('av-sensibilidade').value = reg.sensibilidade || '';
+    document.getElementById('av-avaliacao-musculoesqueletica').value = reg.avaliacao_musculoesqueletica || '';
     document.getElementById('av-objetivos').value = reg.objetivos_fisioterapeuticos || '';
 
     this.tituloAvaliacao.textContent = 'Editar Avaliação';
@@ -223,12 +227,16 @@ export class RelatorioView {
       doc.text('Avaliação Funcional', margemEsquerda, y);
       y += 7;
 
+      if (registro.avaliacao_funcional) {
+        adicionarSecao('Observações Gerais', registro.avaliacao_funcional);
+      }
       adicionarSecao('Amplitude de Movimento (ADM)', registro.adm);
       adicionarSecao('Força Muscular (FM)', registro.forca_muscular);
       adicionarSecao('Transferências Funcionais', registro.transferencias_funcionais);
       adicionarSecao('Marcha', registro.marcha);
       adicionarSecao('Postura', registro.postura);
       adicionarSecao('Sensibilidade', registro.sensibilidade);
+      adicionarSecao('Avaliação Musculoesquelética', registro.avaliacao_musculoesqueletica);
       adicionarSecao('Objetivos Fisioterapêuticos', registro.objetivos_fisioterapeuticos);
     } else {
       adicionarSecao('Condutas', registro.condutas);
